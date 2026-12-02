@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Volta Motos — motos elétricas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f7;--surface:#fff;--ink:#0d1b3e;--muted:#52607e;--blue:#1f6bff;--orange:#ff5a1f;--line:#d5dded;--bike:#1f6bff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1226;--surface:#131c38;--ink:#e8eefc;--muted:#9aa8c9;--line:#26335a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1226;--surface:#131c38;--ink:#e8eefc;--muted:#9aa8c9;--line:#26335a;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:Unbounded,system-ui,sans-serif;font-weight:700;line-height:1.1;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px)}
+.logo{font-size:1.15rem;text-decoration:none}.logo b{color:var(--orange)}
+nav{display:flex;gap:22px;align-items:center;font-weight:600;font-size:.95rem}
+nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);padding:13px 24px;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:1rem;font-family:inherit;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--blue);color:#fff}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.alt:hover{background:var(--surface);color:var(--ink)}
+@media(max-width:640px){nav a:not(.btn){display:none}}
+
+/* hero */
+.hero{padding:6vh 5vw 0;max-width:1200px;margin:auto}
+.hero h1{font-size:clamp(2.2rem,7.2vw,5.4rem);max-width:12ch}
+.hero p{max-width:46ch;color:var(--muted);font-size:1.15rem;margin:22px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero h1,.hero p,.cta{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero p{animation-delay:.12s}.cta{animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.stage{position:relative;margin:2vh -5vw 0;height:clamp(230px,38vw,420px);overflow:hidden}
+.stage svg{position:absolute;left:50%;bottom:0;width:min(820px,96%);transform:translateX(-50%);z-index:2;animation:bob 1.6s ease-in-out infinite;overflow:visible}
+@keyframes bob{50%{transform:translateX(-50%) translateY(-4px)}}
+.road{position:absolute;left:0;right:0;bottom:0;height:46px;background:var(--ink);z-index:1}
+.road::before{content:"";position:absolute;left:0;right:0;top:21px;height:4px;background:repeating-linear-gradient(90deg,var(--bg) 0 46px,transparent 46px 100px);animation:slide .5s linear infinite}
+@keyframes slide{to{background-position:-100px 0}}
+.skyline{position:absolute;left:0;right:0;bottom:46px;height:55%;background:
+linear-gradient(var(--line),var(--line)) 0 100%/70px 55% repeat-x,
+linear-gradient(var(--line),var(--line)) 30px 100%/46px 85% repeat-x,
+linear-gradient(var(--line),var(--line)) 12px 100%/90px 35% repeat-x;opacity:.55;animation:city 14s linear infinite;mask-image:linear-gradient(transparent,#000 40%)}
+@keyframes city{to{background-position:-1260px 100%,-920px 100%,-1080px 100%}}
+.streak{position:absolute;height:3px;border-radius:3px;background:var(--blue);opacity:0;z-index:1;animation:streak 1.2s linear infinite}
+@keyframes streak{0%{opacity:0;transform:translateX(60px)}30%{opacity:.7}100%{opacity:0;transform:translateX(-160px)}}
+.wheel{transform-box:fill-box;transform-origin:center;animation:spin .55s linear infinite}
+@keyframes spin{to{transform:rotate(-360deg)}}
+.glow{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+
+section{padding:96px 5vw;max-width:1200px;margin:auto}
+h2{font-size:clamp(1.7rem,4vw,2.8rem);max-width:18ch;margin-bottom:14px}
+.lead{color:var(--muted);max-width:52ch;margin-bottom:36px}
+
+/* modelos */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tab{border:2px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 20px;border-radius:999px;font:600 1rem Figtree,sans-serif;cursor:pointer;display:flex;align-items:center;gap:10px;transition:border-color .2s}
+.tab i{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.tab[aria-selected="true"]{border-color:var(--ink)}
+.panel{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;background:var(--surface);border-radius:28px;padding:clamp(22px,4vw,48px);align-items:center}
+@media(max-width:800px){.panel{grid-template-columns:1fr}}
+.panel h3{font-size:1.8rem;margin-bottom:8px}
+.panel .desc{color:var(--muted);margin-bottom:22px}
+.price{font-family:Unbounded,sans-serif;font-size:1.5rem}
+.price small{font-family:Figtree,sans-serif;font-size:.9rem;color:var(--muted);font-weight:400}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.spec{border:1px solid var(--line);border-radius:18px;padding:16px}
+.spec b{display:block;font-family:Unbounded,sans-serif;font-size:1.7rem;line-height:1.1}
+.spec span{color:var(--muted);font-size:.9rem}
+.bar{height:8px;background:var(--line);border-radius:8px;margin-top:10px;overflow:hidden}
+.bar div{height:100%;width:0;background:var(--bike);border-radius:8px;transition:width .9s cubic-bezier(.2,.7,.2,1),background .4s}
+.view{display:flex;flex-direction:column;gap:18px}
+.view svg{width:100%;height:auto}
+
+/* calculadora */
+.calc{background:var(--ink);color:var(--bg);border-radius:28px;padding:clamp(24px,5vw,56px);display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+@media(max-width:800px){.calc{grid-template-columns:1fr}}
+.calc h2{max-width:none}
+.calc p{opacity:.75}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px;margin:14px 0 6px}
+.km{font-family:Unbounded,sans-serif;font-size:1.3rem}
+.save{font-family:Unbounded,sans-serif;font-size:clamp(2.2rem,6vw,3.8rem);color:#ff8a5c;line-height:1}
+.fine{font-size:.82rem;opacity:.6;margin-top:14px}
+
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.step{background:var(--surface);border-radius:22px;padding:26px}
+.step svg{width:44px;height:44px;margin-bottom:14px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.step h3{font-size:1.05rem;margin-bottom:6px}
+.step p{color:var(--muted);font-size:.95rem}
+.charge{display:block;margin-top:14px;height:10px;border-radius:10px;background:var(--line);overflow:hidden}
+.charge i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--orange),var(--blue));transform-origin:left;animation:fill 3.2s ease-in-out infinite}
+@keyframes fill{0%{transform:scaleX(.08)}80%,100%{transform:scaleX(1)}}
+
+footer{padding:70px 5vw 50px;text-align:center}
+footer h2{margin:0 auto 22px}
+footer small{display:block;margin-top:40px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#topo">volta<b>.</b>motos</a>
+  <nav><a href="#modelos">Modelos</a><a href="#economia">Economia</a><a href="#recarga">Recarga</a><a class="btn" href="#teste">Agendar test ride</a></nav>
+</header>
+
+<main id="topo">
+<div class="hero">
+  <h1>Silêncio na rua. Potência no pulso.</h1>
+  <p>Motos elétricas para a cidade: aceleram forte, recarregam na tomada de casa e quase não pedem manutenção.</p>
+  <div class="cta"><a class="btn" href="#modelos">Ver modelos</a><a class="btn alt" href="#economia">Quanto vou economizar?</a></div>
+  <div class="stage" aria-hidden="true">
+    <div class="skyline"></div>
+    <span class="streak" style="width:90px;right:8%;bottom:150px;animation-delay:0s"></span>
+    <span class="streak" style="width:140px;right:2%;bottom:110px;animation-delay:.4s"></span>
+    <span class="streak" style="width:70px;right:14%;bottom:80px;animation-delay:.8s"></span>
+    <svg viewBox="0 0 600 320" role="img" aria-label="Moto elétrica em movimento">
+      <ellipse cx="300" cy="298" rx="230" ry="8" fill="#000" opacity=".25"/>
+      <g class="wheel"><circle cx="140" cy="230" r="66" fill="none" stroke="var(--ink)" stroke-width="12"/><g stroke="var(--ink)" stroke-width="3"><path d="M140 170v120M80 230h120M98 188l84 84M182 188l-84 84"/></g></g>
+      <g class="wheel"><circle cx="460" cy="230" r="66" fill="none" stroke="var(--ink)" stroke-width="12"/><g stroke="var(--ink)" stroke-width="3"><path d="M460 170v120M400 230h120M418 188l84 84M502 188l-84 84"/></g></g>
+      <path d="M140 230L262 222" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/>
+      <path d="M440 98L462 230" stroke="var(--ink)" stroke-width="9" stroke-linecap="round"/>
+      <path d="M200 150L360 128L424 172L392 232L236 242Z" fill="var(--bike)"/>
+      <path d="M360 128L440 106L458 142L424 172Z" fill="var(--orange)"/>
+      <path d="M168 138Q230 114 306 124L306 142L180 152Z" fill="var(--ink)"/>
+      <path d="M426 98L474 92" stroke="var(--ink)" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="463" cy="124" r="9" fill="#fff"/>
+      <path class="glow" d="M472 124L600 100V150Z" fill="#fff" opacity=".35"/>
+      <circle cx="300" cy="196" r="22" fill="none" stroke="#fff" stroke-width="4" opacity=".8"/>
+      <path d="M303 182l-9 16h9l-5 14 13-18h-9z" fill="#fff"/>
+    </svg>
+    <div class="road"></div>
+  </div>
+</div>
+
+<section id="modelos">
+  <h2>Escolha a sua</h2>
+  <p class="lead">Três motos, três jeitos de rodar. Troque a cor e veja os números mudarem.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="panel" id="panel" role="tabpanel">
+    <div>
+      <h3 id="m-nome"></h3>
+      <p class="desc" id="m-desc"></p>
+      <div class="specs">
+        <div class="spec"><b><span id="s-km" style="color:inherit;font-size:inherit"></span> km</b><span>Autonomia</span><div class="bar"><div id="b-km"></div></div></div>
+        <div class="spec"><b><span id="s-vel" style="color:inherit;font-size:inherit"></span> km/h</b><span>Velocidade máxima</span><div class="bar"><div id="b-vel"></div></div></div>
+        <div class="spec"><b><span id="s-acc" style="color:inherit;font-size:inherit"></span> s</b><span>De 0 a 50 km/h</span><div class="bar"><div id="b-acc"></div></div></div>
+        <div class="spec"><b><span id="s-rec" style="color:inherit;font-size:inherit"></span> h</b><span>Recarga completa</span><div class="bar"><div id="b-rec"></div></div></div>
+      </div>
+    </div>
+    <div class="view">
+      <svg viewBox="0 0 600 300" aria-hidden="true">
+        <g><circle cx="140" cy="220" r="64" fill="none" stroke="var(--ink)" stroke-width="12"/><circle cx="460" cy="220" r="64" fill="none" stroke="var(--ink)" stroke-width="12"/>
+        <path d="M140 220L262 212" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/><path d="M440 90L462 220" stroke="var(--ink)" stroke-width="9" stroke-linecap="round"/>
+        <path d="M200 140L360 118L424 162L392 222L236 232Z" fill="var(--bike)" style="transition:fill .4s"/><path d="M360 118L440 96L458 132L424 162Z" fill="var(--orange)"/>
+        <path d="M168 128Q230 104 306 114L306 132L180 142Z" fill="var(--ink)"/><path d="M426 88L474 82" stroke="var(--ink)" stroke-width="9" stroke-linecap="round"/><circle cx="463" cy="114" r="9" fill="#fff" stroke="var(--line)"/></g>
+      </svg>
+      <div><span class="price" id="m-preco"></span> <small>à vista, ou em 48x sem entrada</small></div>
+      <a class="btn" href="#teste">Quero testar esta</a>
+    </div>
+  </div>
+</section>
+
+<section id="economia">
+  <div class="calc">
+    <div>
+      <h2>Veja o que sobra no bolso</h2>
+      <p>Arraste para quanto você roda por dia e compare com uma moto 150 cc a gasolina.</p>
+      <input type="range" id="kmdia" min="5" max="120" value="30" aria-label="Quilômetros por dia">
+      <div class="km"><span id="kmv">30</span> km por dia</div>
+    </div>
+    <div>
+      <p>Economia estimada por mês</p>
+      <div class="save" id="mes">R$ 0</div>
+      <p style="margin-top:14px">Em um ano: <b id="ano">R$ 0</b></p>
+      <p class="fine">Estimativa com gasolina a R$ 6,20 e 35 km/L, energia a R$ 0,90/kWh e consumo de 4 kWh a cada 100 km. Não inclui manutenção, que também é menor.</p>
+    </div>
+  </div>
+</section>
+
+<section id="recarga">
+  <h2>Abastecer é ligar na tomada</h2>
+  <p class="lead">Sem posto, sem fila, sem cheiro de combustível.</p>
+  <div class="steps">
+    <div class="step"><svg viewBox="0 0 24 24"><path d="M12 3v6M8 3v6M16 3v6M6 9h12v3a6 6 0 0 1-12 0zM12 18v3"/></svg><h3>Plugue ao chegar</h3><p>A bateria removível cabe no elevador. Carregue na garagem ou no escritório.</p></div>
+    <div class="step"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><h3>Carga em minutos, não em dias</h3><p>Em 20 minutos já são cerca de 30 km de autonomia.<span class="charge"><i></i></span></p></div>
+    <div class="step"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Manutenção simples</h3><p>Sem troca de óleo, vela ou filtro. A primeira revisão só chega aos 10 mil km.</p></div>
+  </div>
+</section>
+</main>
+
+<footer id="teste">
+  <h2>Sinta a aceleração antes de decidir</h2>
+  <a class="btn" href="mailto:contato@voltamotos.example">Agendar test ride gratuito</a>
+  <small>Volta Motos é um site de demonstração. Modelos, preços e números são fictícios.</small>
+</footer>
+
+<script>
+const M=[
+{n:"Faísca",c:"#1f6bff",d:"Leve e ágil para o trânsito diário. A mais fácil de estacionar.",km:110,vel:75,acc:4.8,rec:3.5,p:"R$ 13.900"},
+{n:"Corisco",c:"#12b886",d:"Equilíbrio entre cidade e estrada. Duas baterias para ir mais longe.",km:170,vel:100,acc:3.6,rec:4.5,p:"R$ 19.900"},
+{n:"Trovão",c:"#e03131",d:"A esportiva da linha. Torque imediato e freios de moto grande.",km:140,vel:130,acc:2.9,rec:5,p:"R$ 27.500"}];
+const mx={km:200,vel:140,acc:5,rec:6};
+const $=id=>document.getElementById(id);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cur={km:0,vel:0,acc:0,rec:0};
+function tween(k,to,dec){
+  const from=cur[k],t0=performance.now(),dur=reduce?0:800;
+  (function f(t){const p=dur?Math.min((t-t0)/dur,1):1,e=1-Math.pow(1-p,3);
+    cur[k]=from+(to-from)*e;$("s-"+k).textContent=cur[k].toFixed(dec).replace(".",",");
+    if(p<1)requestAnimationFrame(f)})(t0);
+}
+function show(i){
+  const m=M[i];document.documentElement.style.setProperty("--bike",m.c);
+  document.querySelectorAll(".tab").forEach((b,j)=>b.setAttribute("aria-selected",j===i));
+  $("m-nome").textContent=m.n;$("m-desc").textContent=m.d;$("m-preco").textContent=m.p;
+  tween("km",m.km,0);tween("vel",m.vel,0);tween("acc",m.acc,1);tween("rec",m.rec,1);
+  $("b-km").style.width=m.km/mx.km*100+"%";$("b-vel").style.width=m.vel/mx.vel*100+"%";
+  $("b-acc").style.width=(1-(m.acc-2)/ (mx.acc))*100+"%";$("b-rec").style.width=(1-(m.rec-2)/mx.rec)*100+"%";
+}
+M.forEach((m,i)=>{const b=document.createElement("button");b.className="tab";b.role="tab";b.style.setProperty("--c",m.c);
+  b.innerHTML="<i></i>"+m.n;b.onclick=()=>show(i);$("tabs").appendChild(b)});
+show(0);
+const fmt=v=>"R$ "+Math.round(v).toLocaleString("pt-BR");
+function calc(){
+  const km=+$("kmdia").value;$("kmv").textContent=km;
+  const dia=km*(6.2/35-0.9*0.04);
+  $("mes").textContent=fmt(dia*30);$("ano").textContent=fmt(dia*365);
+}
+$("kmdia").addEventListener("input",calc);calc();
+</script>
+</body>
+</html>
